@@ -2,7 +2,7 @@ export interface Task {
   id: string
   title: string
   completed: boolean
-  done?: boolean        // decoy field — Bug 4 checks this instead of completed
+  done?: boolean
   priority: 'high' | 'medium' | 'low'
   createdAt: Date
 }
