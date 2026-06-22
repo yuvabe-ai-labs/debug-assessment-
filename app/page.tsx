@@ -30,7 +30,13 @@ export default function Home() {
   }
 
   const handleClearAll = () => {
-    setTasks([])
+    handleAdd({
+      id: crypto.randomUUID(),
+      title: 'New Task',
+      completed: false,
+      priority: 'medium',
+      createdAt: new Date(),
+    })
   }
 
   return (

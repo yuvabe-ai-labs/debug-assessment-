@@ -65,7 +65,7 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
           <span
             onClick={() => setIsEditing(true)}
             className={`flex-1 text-sm cursor-pointer select-none ${
-              task.completed ? 'line-through text-zinc-500' : 'text-white'
+              task.done ? 'line-through text-zinc-500' : 'text-white'
             }`}
           >
             {task.title}

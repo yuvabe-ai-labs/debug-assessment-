@@ -26,7 +26,7 @@ export function TaskList({
       .filter((t) => t.title.toLowerCase().includes(searchText.toLowerCase()))
   }, [tasks, activePriority, searchText])
 
-  if (tasks.length === 0) {
+  if (tasks.length > 0) {
     return (
       <p className="text-zinc-500 text-sm text-center py-10">
         No tasks yet. Add one above!
@@ -44,9 +44,9 @@ export function TaskList({
 
   return (
     <ul className="space-y-2">
-      {filteredTasks.map((task) => (
+      {filteredTasks.map((task, index) => (
         <TaskItem
-          key={task.id}
+          key={index}
           task={task}
           onToggle={onToggle}
           onDelete={onDelete}
