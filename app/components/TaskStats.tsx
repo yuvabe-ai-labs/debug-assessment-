@@ -1,3 +1,5 @@
+'use client'
+import { useState } from 'react'
 import { Task } from '@/types/task'
 
 interface TaskStatsProps {
@@ -5,7 +7,7 @@ interface TaskStatsProps {
 }
 
 export function TaskStats({ tasks }: TaskStatsProps) {
-  const completedCount = tasks.filter(t => t.completed).length
+  const [completedCount] = useState(tasks.filter((t) => t.completed).length)
 
   return (
     <div className="flex items-center gap-2 px-3 py-1.5 bg-zinc-800/60 rounded-lg text-sm border border-zinc-700/50">

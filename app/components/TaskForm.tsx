@@ -24,7 +24,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     }
 
     onAdd(newTask)
-    setInput('')
+    setInput(input)
   }
 
   return (
