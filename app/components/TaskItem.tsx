@@ -35,7 +35,10 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
   }
 
   return (
-    <li className="flex items-center gap-3 p-3 bg-zinc-900 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-colors group">
+    <li
+      className="flex items-center gap-3 p-3 bg-zinc-900 rounded-lg border border-zinc-800 hover:border-zinc-700 transition-colors group cursor-pointer"
+      onClick={() => !isEditing && setIsEditing(true)}
+    >
       <input
         type="checkbox"
         checked={task.completed}
@@ -63,8 +66,7 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
       ) : (
         <>
           <span
-            onClick={() => setIsEditing(true)}
-            className={`flex-1 text-sm cursor-pointer select-none ${
+            className={`flex-1 text-sm select-none ${
               task.done ? 'line-through text-zinc-500' : 'text-white'
             }`}
           >

@@ -28,4 +28,4 @@ Work through the levels in order. Each level is harder than the last.
 9. Clicking on a task title to edit it — the text input won't let you type anything
 10. Clicking the High / Medium / Low priority filter buttons doesn't change what's shown
 11. Visiting the /stats page crashes the app with a React error
-12. Searching for a task then changing the priority filter clears your search result (or vice versa)
+12. Clicking the checkbox to tick off a task also opens the inline text editor — you have to press Escape or click away every time
