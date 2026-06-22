@@ -1,5 +1,5 @@
 'use client'
-import { useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import { Task, FilterPriority } from '@/types/task'
 import { TaskItem } from './TaskItem'
 
@@ -20,11 +20,19 @@ export function TaskList({
   onDelete,
   onEdit,
 }: TaskListProps) {
-  const filteredTasks = useMemo(() => {
-    return tasks
-      .filter((t) => activePriority === 'all' || t.priority === activePriority)
-      .filter((t) => t.title.toLowerCase().includes(searchText.toLowerCase()))
-  }, [tasks, activePriority, searchText])
+  const [filteredTasks, setFilteredTasks] = useState<Task[]>(tasks)
+
+  useEffect(() => {
+    setFilteredTasks(
+      tasks.filter((t) => t.title.toLowerCase().includes(searchText.toLowerCase()))
+    )
+  }, [tasks, searchText])
+
+  useEffect(() => {
+    setFilteredTasks(
+      tasks.filter((t) => activePriority === 'all' || t.priority === activePriority)
+    )
+  }, [tasks])
 
   if (tasks.length > 0) {
     return (

@@ -47,7 +47,7 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
         <>
           <input
             type="text"
-            value={editTitle}
+            value={task.title}
             onChange={(e) => setEditTitle(e.target.value)}
             onKeyDown={handleKeyDown}
             className="flex-1 bg-zinc-800 px-2 py-1 rounded text-sm text-white border border-zinc-600 focus:outline-none focus:border-blue-500"
