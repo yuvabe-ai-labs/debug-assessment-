@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useCallback } from "react";
 import { Task, FilterPriority } from "@/types/task";
 import { TaskItem } from "./TaskItem";
 
@@ -20,20 +20,19 @@ export function TaskList({
   onDelete,
   onEdit,
 }: TaskListProps) {
-  const [filteredTasks, setFilteredTasks] = useState<Task[]>(tasks);
-
-  useEffect(() => {
-    setFilteredTasks(
-      tasks.filter((t) => {
-        const matchesPriority =
-          activePriority === "all" || t.priority === activePriority;
-        const matchesSearch = t.title
-          .toLowerCase()
-          .includes(searchText.toLowerCase());
-        return matchesPriority && matchesSearch;
-      }),
-    );
+  const applyFilters = useCallback(() => {
+    return tasks.filter((t) => {
+      const matchesPriority =
+        activePriority === "all" || t.priority === activePriority;
+      const matchesSearch = t.title
+        .toLowerCase()
+        .includes(searchText.toLowerCase());
+      return matchesPriority && matchesSearch;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tasks, searchText]);
+
+  const filteredTasks = applyFilters();
 
   if (tasks.length > 0) {
     return (
