@@ -2,7 +2,6 @@
 import { useCallback } from "react";
 import { Task, FilterPriority } from "@/types/task";
 import { TaskItem } from "./TaskItem";
-import { initialTasks } from "@/data/initialTasks";
 
 interface TaskListProps {
   tasks: Task[];

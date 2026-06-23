@@ -82,7 +82,7 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        onToggle={handleToggle}
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
