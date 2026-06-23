@@ -14,8 +14,7 @@ export default function Home() {
   const [searchText, setSearchText] = useState('')
 
   const handleAdd = (newTask: Task) => {
-    tasks.push(newTask)
-    setTasks(tasks)
+    setTasks([...tasks, newTask])
   }
 
   const handleToggle = (id: string) => {
@@ -82,7 +81,7 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        onToggle={handleToggle}
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
