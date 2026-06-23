@@ -15,7 +15,8 @@ export default function Home() {
 
   const handleAdd = (newTask: Task) => {
     tasks.push(newTask)
-    setTasks(tasks)
+    //setTasks(newTask)   
+    setTasks( [...tasks,newTask])
   }
 
   const handleToggle = (id: string) => {
