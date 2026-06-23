@@ -2,6 +2,7 @@
 import { useCallback } from "react";
 import { Task, FilterPriority } from "@/types/task";
 import { TaskItem } from "./TaskItem";
+import { initialTasks } from "@/data/initialTasks";
 
 interface TaskListProps {
   tasks: Task[];
@@ -20,6 +21,7 @@ export function TaskList({
   onDelete,
   onEdit,
 }: TaskListProps) {
+
   const applyFilters = useCallback(() => {
     return tasks.filter((t) => {
       const matchesPriority =
@@ -34,7 +36,7 @@ export function TaskList({
 
   const filteredTasks = applyFilters();
 
-  if (tasks.length > 0) {
+  if (tasks.length < 0) {
     return (
       <p className="text-zinc-500 text-sm text-center py-10">
         No tasks yet. Add one above!
