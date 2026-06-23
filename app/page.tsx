@@ -31,14 +31,9 @@ export default function Home() {
   }
 
   const handleClearAll = () => {
-    handleAdd({
-      id: crypto.randomUUID(),
-      title: 'New Task',
-      completed: false,
-      priority: 'medium',
-      createdAt: new Date(),
-    })
-  }
+    // here i cleared all the tasks by setting the tasks state to empty array
+  setTasks([])
+    }
 
   return (
     <main className="max-w-2xl mx-auto py-10 px-4 space-y-6">
@@ -71,6 +66,7 @@ export default function Home() {
         <button
           onClick={handleClearAll}
           className="text-sm text-red-400 hover:text-red-300 transition-colors shrink-0"
+        
         >
           Clear All
         </button>
