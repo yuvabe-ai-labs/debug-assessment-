@@ -1,44 +1,45 @@
-'use client'
-import { useState } from 'react'
-import { Task, FilterPriority } from '@/types/task'
-import { initialTasks } from '@/data/initialTasks'
-import { TaskForm } from '@/app/components/TaskForm'
-import { TaskList } from '@/app/components/TaskList'
-import { TaskStats } from '@/app/components/TaskStats'
-import { TaskFilter } from '@/app/components/TaskFilter'
-import { Search } from 'lucide-react'
+"use client";
+import { useState } from "react";
+import { Task, FilterPriority } from "@/types/task";
+import { initialTasks } from "@/data/initialTasks";
+import { TaskForm } from "@/app/components/TaskForm";
+import { TaskList } from "@/app/components/TaskList";
+import { TaskStats } from "@/app/components/TaskStats";
+import { TaskFilter } from "@/app/components/TaskFilter";
+import { Search } from "lucide-react";
 
 export default function Home() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
-  const [activePriority, setActivePriority] = useState<FilterPriority>('all')
-  const [searchText, setSearchText] = useState('')
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [activePriority, setActivePriority] = useState<FilterPriority>("all");
+  const [searchText, setSearchText] = useState("");
 
   const handleAdd = (newTask: Task) => {
-    tasks.push(newTask)
-    setTasks(tasks)
-  }
+    setTasks([...tasks, newTask]);
+  };
 
   const handleToggle = (id: string) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
-  }
+    setTasks(
+      tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    );
+  };
 
   const handleDelete = (id: string) => {
-    setTasks(tasks.filter((t) => t.id !== id))
-  }
+    setTasks(tasks.filter((t) => t.id !== id));
+  };
 
   const handleEdit = (id: string, title: string) => {
-    setTasks(tasks.map((t) => (t.id === id ? { ...t, title } : t)))
-  }
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, title } : t)));
+  };
 
   const handleClearAll = () => {
     handleAdd({
       id: crypto.randomUUID(),
-      title: 'New Task',
+      title: "New Task",
       completed: false,
-      priority: 'medium',
+      priority: "medium",
       createdAt: new Date(),
-    })
-  }
+    });
+  };
 
   return (
     <main className="max-w-2xl mx-auto py-10 px-4 space-y-6">
@@ -49,7 +50,10 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-3">
           <TaskStats tasks={tasks} />
-          <a href="/stats" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
+          <a
+            href="/stats"
+            className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+          >
             View Stats →
           </a>
         </div>
@@ -76,7 +80,10 @@ export default function Home() {
         </button>
       </div>
 
-      <TaskFilter activePriority={activePriority} onFilterChange={setActivePriority} />
+      <TaskFilter
+        activePriority={activePriority}
+        onFilterChange={setActivePriority}
+      />
 
       <TaskList
         tasks={tasks}
@@ -87,5 +94,5 @@ export default function Home() {
         onEdit={handleEdit}
       />
     </main>
-  )
+  );
 }

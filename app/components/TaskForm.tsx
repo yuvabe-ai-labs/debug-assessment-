@@ -13,7 +13,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!input.trim()) return
+    if (input.trim()) return
 
     const newTask: Task = {
       id: crypto.randomUUID(),
