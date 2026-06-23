@@ -1,6 +1,24 @@
 # TaskFlow — Bug Report
 
-These are open tickets from your team. Your job:
+## About the App
+
+TaskFlow is a task manager built with Next.js and React. It lets you:
+
+- Add and delete tasks
+- Mark tasks as complete with a checkbox
+- Edit a task title by clicking on it
+- Filter tasks by priority (High / Medium / Low)
+- Search tasks by name
+- See a completed task count badge
+- View task analytics on the `/stats` page
+
+The app loads with a few sample tasks already in the list. There is a nav bar at the top to switch between the main view and the stats page.
+
+---
+
+## Your Job
+
+These are open tickets from your team:
 1. Reproduce the symptom in the browser
 2. Find the root cause in the code
 3. Fix it

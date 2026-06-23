@@ -43,6 +43,8 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
         type="checkbox"
         checked={task.completed}
         onChange={() => onToggle(task.id)}
+        // Bug 5: click bubbled to <li> onClick, opening edit mode whenever checkbox was clicked
+        onClick={(e) => e.stopPropagation()}
         className="w-4 h-4 accent-blue-500 shrink-0 cursor-pointer"
       />
 
@@ -50,7 +52,8 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
         <>
           <input
             type="text"
-            value={task.title}
+            // Bug 9: was value={task.title} (read-only prop) — input was frozen; switched to local editTitle state
+            value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             onKeyDown={handleKeyDown}
             className="flex-1 bg-zinc-800 px-2 py-1 rounded text-sm text-white border border-zinc-600 focus:outline-none focus:border-blue-500"
@@ -67,7 +70,8 @@ export function TaskItem({ task, onToggle, onDelete, onEdit }: TaskItemProps) {
         <>
           <span
             className={`flex-1 text-sm select-none ${
-              task.done ? 'line-through text-zinc-500' : 'text-white'
+              // Bug 7: was task.done (never set) — strikethrough never applied; fixed to task.completed
+              task.completed ? 'line-through text-zinc-500' : 'text-white'
             }`}
           >
             {task.title}
