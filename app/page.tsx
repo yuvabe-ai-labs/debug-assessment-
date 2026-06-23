@@ -13,11 +13,13 @@ export default function Home() {
   const [activePriority, setActivePriority] = useState<FilterPriority>('all')
   const [searchText, setSearchText] = useState('')
 
+
   const handleAdd = (newTask: Task) => {
     // here i added a new task to the tasks array using the spread operator to create a new array with the existing tasks and the new task
     setTasks([...tasks, newTask])
+    
   }
-
+ 
   const handleToggle = (id: string) => {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
   }
