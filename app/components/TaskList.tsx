@@ -10,6 +10,7 @@ interface TaskListProps {
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
   onEdit: (id: string, title: string) => void;
+  
 }
 
 export function TaskList({
@@ -20,6 +21,7 @@ export function TaskList({
   onDelete,
   onEdit,
 }: TaskListProps) {
+
   const applyFilters = useCallback(() => {
     return tasks.filter((t) => {
       const matchesPriority =
@@ -34,7 +36,7 @@ export function TaskList({
 
   const filteredTasks = applyFilters();
 
-  if (tasks.length > 0) {
+  if (tasks.length < 0) {
     return (
       <p className="text-zinc-500 text-sm text-center py-10">
         No tasks yet. Add one above!
