@@ -88,7 +88,7 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        onToggle={handleToggle}  // it was handle delete instead of handleToggle so noe its fixed
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
