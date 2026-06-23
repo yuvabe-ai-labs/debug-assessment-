@@ -1,3 +1,4 @@
+'use client'   // since this is client component i need to put use client as we are making use of useState
 import { useState } from "react";
 import { Task } from "@/types/task";
 

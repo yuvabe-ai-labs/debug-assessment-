@@ -7,7 +7,11 @@ import { TaskList } from '@/app/components/TaskList'
 import { TaskStats } from '@/app/components/TaskStats'
 import { TaskFilter } from '@/app/components/TaskFilter'
 import { Search } from 'lucide-react'
+import Link from 'next/link'
 
+// interface initialFormState FormState={
+
+// }
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>(initialTasks)
   const [activePriority, setActivePriority] = useState<FilterPriority>('all')
@@ -15,7 +19,8 @@ export default function Home() {
 
   const handleAdd = (newTask: Task) => {
     tasks.push(newTask)
-    setTasks(tasks)
+    //setTasks(newTask)   
+    setTasks( [...tasks,newTask])
   }
 
   const handleToggle = (id: string) => {
@@ -29,15 +34,17 @@ export default function Home() {
   const handleEdit = (id: string, title: string) => {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, title } : t)))
   }
-
+  
   const handleClearAll = () => {
-    handleAdd({
-      id: crypto.randomUUID(),
-      title: 'New Task',
-      completed: false,
-      priority: 'medium',
-      createdAt: new Date(),
-    })
+    //setTasks(initialFormState)
+    // setTasks({
+    //   id: "",
+    //   title: '',
+    //   completed: false,
+    //   priority: '',
+    //   createdAt: new Date(),
+    //})
+    
   }
 
   return (
@@ -49,9 +56,9 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-3">
           <TaskStats tasks={tasks} />
-          <a href="/stats" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
+          <Link href="/stats" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
             View Stats →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -82,7 +89,7 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        onToggle={handleToggle}  // it was handle delete instead of handleToggle so noe its fixed
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
