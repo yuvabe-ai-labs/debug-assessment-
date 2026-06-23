@@ -24,7 +24,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     }
 
     onAdd(newTask)
-    setInput(input)
+    setInput("")   // setInput(input) retains the input so empty the input box after onAdd
   }
 
   return (
@@ -47,7 +47,7 @@ export function TaskForm({ onAdd }: TaskFormProps) {
       </select>
       <button
         type="submit"
-        //onClick ={()=>handleSubmit}   
+        //onClick ={()=>handleSubmit}   // the item was not getting added 
         className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
       >
         <Plus className="w-4 h-4" />

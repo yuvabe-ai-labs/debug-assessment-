@@ -8,6 +8,9 @@ import { TaskStats } from '@/app/components/TaskStats'
 import { TaskFilter } from '@/app/components/TaskFilter'
 import { Search } from 'lucide-react'
 
+// interface initialFormState FormState={
+
+// }
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>(initialTasks)
   const [activePriority, setActivePriority] = useState<FilterPriority>('all')
@@ -30,15 +33,17 @@ export default function Home() {
   const handleEdit = (id: string, title: string) => {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, title } : t)))
   }
-
+  
   const handleClearAll = () => {
-    handleAdd({
-      id: crypto.randomUUID(),
-      title: 'New Task',
-      completed: false,
-      priority: 'medium',
-      createdAt: new Date(),
-    })
+    //setTasks(initialFormState)
+    // setTasks({
+    //   id: "",
+    //   title: '',
+    //   completed: false,
+    //   priority: '',
+    //   createdAt: new Date(),
+    //})
+    
   }
 
   return (
