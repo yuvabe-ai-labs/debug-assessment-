@@ -7,6 +7,7 @@ import { TaskList } from '@/app/components/TaskList'
 import { TaskStats } from '@/app/components/TaskStats'
 import { TaskFilter } from '@/app/components/TaskFilter'
 import { Search } from 'lucide-react'
+import Link from 'next/link'
 
 // interface initialFormState FormState={
 
@@ -55,9 +56,9 @@ export default function Home() {
         </div>
         <div className="flex items-center gap-3">
           <TaskStats tasks={tasks} />
-          <a href="/stats" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
+          <Link href="/stats" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
             View Stats →
-          </a>
+          </Link>
         </div>
       </div>
 
