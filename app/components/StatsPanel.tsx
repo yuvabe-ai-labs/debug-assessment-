@@ -1,5 +1,7 @@
+"use client";
 import { useState } from "react";
 import { Task } from "@/types/task";
+import link from "next/dist/client/link";
 
 interface StatsPanelProps {
   tasks: Task[];
@@ -60,12 +62,12 @@ export function StatsPanel({ tasks }: StatsPanelProps) {
         </div>
       )}
 
-      <a
+      <link
         href="/"
         className="inline-block text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
-      >
+     >
         ← Back to tasks
-      </a>
+      </link>
     </div>
   );
 }

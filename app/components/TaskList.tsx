@@ -33,8 +33,8 @@ export function TaskList({
   }, [tasks, searchText]);
 
   const filteredTasks = applyFilters();
-
-  if (tasks.length > 0) {
+// here there is a conditional rendering problem was there so i added === to check if the length of the tasks is 0 or not 
+  if (tasks.length === 0) {
     return (
       <p className="text-zinc-500 text-sm text-center py-10">
         No tasks yet. Add one above!
@@ -52,9 +52,9 @@ export function TaskList({
 
   return (
     <ul className="space-y-2">
-      {filteredTasks.map((task, index) => (
+      {filteredTasks.map((task) => (
         <TaskItem
-          key={index}
+          key={task.id}
           task={task}
           onToggle={onToggle}
           onDelete={onDelete}

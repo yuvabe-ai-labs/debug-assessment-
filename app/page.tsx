@@ -13,11 +13,13 @@ export default function Home() {
   const [activePriority, setActivePriority] = useState<FilterPriority>('all')
   const [searchText, setSearchText] = useState('')
 
-  const handleAdd = (newTask: Task) => {
-    tasks.push(newTask)
-    setTasks(tasks)
-  }
 
+  const handleAdd = (newTask: Task) => {
+    // here i added a new task to the tasks array using the spread operator to create a new array with the existing tasks and the new task
+    setTasks([...tasks, newTask])
+    
+  }
+ 
   const handleToggle = (id: string) => {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
   }
@@ -31,14 +33,9 @@ export default function Home() {
   }
 
   const handleClearAll = () => {
-    handleAdd({
-      id: crypto.randomUUID(),
-      title: 'New Task',
-      completed: false,
-      priority: 'medium',
-      createdAt: new Date(),
-    })
-  }
+    // here i cleared all the tasks by setting the tasks state to empty array
+  setTasks([])
+    }
 
   return (
     <main className="max-w-2xl mx-auto py-10 px-4 space-y-6">
@@ -71,6 +68,7 @@ export default function Home() {
         <button
           onClick={handleClearAll}
           className="text-sm text-red-400 hover:text-red-300 transition-colors shrink-0"
+        
         >
           Clear All
         </button>
@@ -82,7 +80,7 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        onToggle={handleToggle}
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
