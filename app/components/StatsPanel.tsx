@@ -1,3 +1,5 @@
+// Bug 13: missing 'use client' — Server Components can't use hooks; crashed on /stats
+'use client'
 import { useState } from "react";
 import { Task } from "@/types/task";
 

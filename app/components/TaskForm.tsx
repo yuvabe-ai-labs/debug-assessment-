@@ -24,7 +24,8 @@ export function TaskForm({ onAdd }: TaskFormProps) {
     }
 
     onAdd(newTask)
-    setInput(input)
+    // Bug 4: was setInput(input) — set state to same value, input never cleared
+    setInput('')
   }
 
   return (

@@ -29,12 +29,13 @@ export function TaskList({
         .includes(searchText.toLowerCase());
       return matchesPriority && matchesSearch;
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tasks, searchText]);
+  // Bug 11: activePriority was missing from deps — memoized fn never updated when filter changed
+  }, [tasks, searchText, activePriority]);
 
   const filteredTasks = applyFilters();
 
-  if (tasks.length > 0) {
+  // Bug 1: was `> 0` — showed empty message when tasks existed; flipped to `=== 0`
+  if (tasks.length === 0) {
     return (
       <p className="text-zinc-500 text-sm text-center py-10">
         No tasks yet. Add one above!
@@ -52,9 +53,10 @@ export function TaskList({
 
   return (
     <ul className="space-y-2">
-      {filteredTasks.map((task, index) => (
+      {filteredTasks.map((task) => (
         <TaskItem
-          key={index}
+          // Bug 10: key={index} made React reuse component instances after deletion, bleeding isEditing state to wrong task
+          key={task.id}
           task={task}
           onToggle={onToggle}
           onDelete={onDelete}

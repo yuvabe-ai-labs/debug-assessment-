@@ -14,8 +14,8 @@ export default function Home() {
   const [searchText, setSearchText] = useState('')
 
   const handleAdd = (newTask: Task) => {
-    tasks.push(newTask)
-    setTasks(tasks)
+    // Bug 2: tasks.push() mutated existing array — same reference, React skipped re-render
+    setTasks([...tasks, newTask])
   }
 
   const handleToggle = (id: string) => {
@@ -31,13 +31,8 @@ export default function Home() {
   }
 
   const handleClearAll = () => {
-    handleAdd({
-      id: crypto.randomUUID(),
-      title: 'New Task',
-      completed: false,
-      priority: 'medium',
-      createdAt: new Date(),
-    })
+    // Bug 3: was calling handleAdd() — added a task instead of clearing; fixed to setTasks([])
+    setTasks([])
   }
 
   return (
@@ -82,7 +77,8 @@ export default function Home() {
         tasks={tasks}
         activePriority={activePriority}
         searchText={searchText}
-        onToggle={handleDelete}
+        // Bug 6: was onToggle={handleDelete} — checkbox deleted task instead of toggling it
+        onToggle={handleToggle}
         onDelete={handleDelete}
         onEdit={handleEdit}
       />
